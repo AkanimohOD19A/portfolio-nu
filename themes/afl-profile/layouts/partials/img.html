@@ -1,0 +1,27 @@
+{{- /*
+  Returns a URL for an image path from the content or params.
+  - External URLs and GIFs are returned unchanged.
+  - Local jpg/png files that are mounted into assets/ (see module.mounts in hugo.yaml)
+    are rotated per their EXIF orientation, resized to the requested width and converted to WebP.
+  - Local files that are not mounted are returned unchanged.
+  - Missing files return "" so templates can skip the image.
+  Usage: {{ partial "img.html" (dict "src" "/images/x.jpg" "w" 800) }}
+*/ -}}
+{{- $src := .src | default "" -}}
+{{- $w := .w | default 800 -}}
+{{- $out := $src -}}
+{{- if and $src (not (hasPrefix $src "http")) -}}
+  {{- $path := strings.TrimPrefix "/" $src -}}
+  {{- $ext := lower (path.Ext $path) -}}
+  {{- $res := resources.Get $path -}}
+  {{- if and $res (in (slice ".jpg" ".jpeg" ".png") $ext) -}}
+    {{- $out = (($res.Filter images.AutoOrient).Resize (printf "%dx webp q80" $w)).RelPermalink -}}
+  {{- else if $res -}}
+    {{- $out = $res.RelPermalink -}}
+  {{- else if fileExists (printf "static/%s" $path) -}}
+    {{- $out = $src | relURL -}}
+  {{- else -}}
+    {{- $out = "" -}}
+  {{- end -}}
+{{- end -}}
+{{- return $out -}}

@@ -1,0 +1,19 @@
+<section class="section container" id="contact">
+  <div class="card contact">
+    <h2 class="section-title">Get in touch</h2>
+    <p class="lead muted">{{ .content }}</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="{{ .btnLink }}">{{ .btnName | default "Mail me" }}</a>
+    </div>
+    {{- with .formspree }}{{ if .enable }}
+    <form class="contact-form" action="https://formspree.io/f/{{ .formId }}" method="POST">
+      <label for="cf-email">{{ .emailCaption | default "Email address" }}</label>
+      <input id="cf-email" type="email" name="email" required autocomplete="email">
+      <label for="cf-message">{{ .messageCaption | default "Message" }}</label>
+      <textarea id="cf-message" name="message" rows="{{ .messageRows | default 5 }}" required></textarea>
+      <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="sr-only" aria-hidden="true">
+      <button class="btn btn-primary" type="submit">Send</button>
+    </form>
+    {{- end }}{{ end }}
+  </div>
+</section>

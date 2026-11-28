@@ -1,0 +1,17 @@
+{{- $lang := .Type | default "text" -}}
+{{- if eq $lang "mermaid" -}}
+  {{- $_ := .Page.Store.Set "hasMermaid" true -}}
+  <pre class="mermaid">{{ .Inner }}</pre>
+{{- else if eq $lang "math" -}}
+  {{- $_ := .Page.Store.Set "hasMath" true -}}
+  <div class="math-block" data-math>{{ .Inner }}</div>
+{{- else -}}
+  {{- $label := .Attributes.title | default $lang -}}
+  <div class="codeblock">
+    <div class="codeblock-bar">
+      <span class="codeblock-lang">{{ $label }}</span>
+      <button type="button" class="copy-btn" aria-label="Copy code to clipboard">Copy</button>
+    </div>
+    {{ with transform.HighlightCodeBlock . }}{{ .Wrapped }}{{ end }}
+  </div>
+{{- end -}}

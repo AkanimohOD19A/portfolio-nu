@@ -1,0 +1,22 @@
+<section class="section container" id="projects">
+  {{ partial "section-head.html" (dict "eyebrow" "Selected work" "title" (.title | default "Projects")) }}
+  <div class="card-grid">
+    {{- range $i, $p := .items }}
+    {{- $img := partial "img.html" (dict "src" $p.image "w" 800) }}
+    <article class="card project">
+      {{- if $img }}<div class="project-media"><img src="{{ $img }}" alt="" loading="lazy" decoding="async" width="400" height="200"></div>{{ end }}
+      <div class="project-body">
+        <span class="mono-label accent">{{ printf "%02d" (add $i 1) }}</span>
+        <h3>{{ $p.title }}</h3>
+        <p class="muted">{{ $p.content }}</p>
+        {{- with $p.badges }}
+        <ul class="tags plain-list">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>
+        {{- end }}
+        {{- with $p.featured }}
+        <a class="text-link more" href="{{ .link }}" rel="noopener">{{ .name | default "View project" }}<span class="sr-only"> {{ $p.title }}</span> &rarr;</a>
+        {{- end }}
+      </div>
+    </article>
+    {{- end }}
+  </div>
+</section>

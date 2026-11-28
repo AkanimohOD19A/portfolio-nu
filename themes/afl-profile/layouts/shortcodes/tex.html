@@ -1,0 +1,3 @@
+{{- /* Inline math: {{< tex `\lambda_t` >}} */ -}}
+{{- $_ := .Page.Store.Set "hasMath" true -}}
+<span class="math-inline" data-math-inline>{{ .Get 0 }}</span>

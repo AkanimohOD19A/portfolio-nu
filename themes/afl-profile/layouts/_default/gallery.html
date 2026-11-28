@@ -1,0 +1,39 @@
+{{ define "main" }}
+<section class="container page-head">
+  <p class="eyebrow">Gallery</p>
+  <h1 class="page-title">{{ .Params.headline | default .Title }}</h1>
+  {{ with .Params.description }}<p class="lead muted">{{ . | emojify }}</p>{{ end }}
+  {{ with .Content }}<div class="prose">{{ . | emojify }}</div>{{ end }}
+</section>
+{{ $imgs := .Params.galleryImages | default slice }}
+{{ $cats := slice }}
+{{ range $imgs }}{{ with .category }}{{ $cats = $cats | append (lower .) }}{{ end }}{{ end }}
+<section class="container page-body">
+  {{ with $cats | uniq }}
+  <div class="chips" role="group" aria-label="Filter photos by category" data-filter-group>
+    <button type="button" class="chip" data-filter="" aria-pressed="true">All</button>
+    {{ range . }}<button type="button" class="chip" data-filter="{{ . }}" aria-pressed="false">{{ . }}</button>{{ end }}
+  </div>
+  {{ end }}
+  {{ $frame := .Params.frame | default "landscape" }}
+  <ul class="gallery frame-{{ $frame }} plain-list" data-filter-items data-gallery>
+    {{ range $i, $g := $imgs }}
+    {{ $thumb := partial "img.html" (dict "src" $g.src "w" 700) }}
+    {{ $full := partial "img.html" (dict "src" $g.src "w" 2000) }}
+    <li data-tags="{{ lower ($g.category | default "") }}">
+      <a href="{{ $full }}" data-lightbox>
+        <img class="frame-main" src="{{ $thumb }}" alt="{{ $g.alt | default (printf "Gallery photo %d" (add $i 1)) }}" loading="lazy" decoding="async">
+        <img class="frame-blur" src="{{ $thumb }}" alt="" aria-hidden="true" loading="lazy" decoding="async">
+      </a>
+    </li>
+    {{ end }}
+  </ul>
+</section>
+<dialog class="lightbox" id="lightbox" aria-label="Image viewer">
+  <button class="lb-btn lb-close" type="button" aria-label="Close">&times;</button>
+  <button class="lb-btn lb-prev" type="button" aria-label="Previous photo">&lsaquo;</button>
+  <img class="lb-img" alt="">
+  <button class="lb-btn lb-next" type="button" aria-label="Next photo">&rsaquo;</button>
+  <p class="lb-count mono-label" aria-live="polite"></p>
+</dialog>
+{{ end }}

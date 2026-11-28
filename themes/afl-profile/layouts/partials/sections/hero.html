@@ -1,0 +1,23 @@
+{{- $labels := dict "github" "GitHub" "x-twitter" "X" "twitter" "X" "kaggle" "Kaggle" "linkedin" "LinkedIn" "youtube" "YouTube" "dev" "DEV" -}}
+<section class="hero container" id="hero">
+  <div class="hero-copy">
+    {{ with .intro }}<p class="pill">{{ . }}</p>{{ end }}
+    <h1>{{ .title }} <span class="hero-sub">{{ .subtitle }}</span></h1>
+    <p class="lead">{{ .content }}</p>
+    <div class="actions">
+      {{- with .button }}{{ if .enable }}
+      <a class="btn btn-primary" href="{{ .url | relURL }}"{{ if .download }} download{{ end }}{{ if .newPage }} target="_blank" rel="noopener"{{ end }}>{{ .name }}</a>
+      {{- end }}{{ end }}
+      {{- range .socialLinks.fontAwesomeIcons }}
+      {{- $key := replaceRE "^.*fa-" "" .icon }}
+      <a class="btn btn-ghost" href="{{ .url }}" rel="noopener">{{ index $labels $key | default (title $key) }}</a>
+      {{- end }}
+    </div>
+  </div>
+  {{- $img := partial "img.html" (dict "src" .image "w" 900) }}
+  {{- if $img }}
+  <figure class="hero-media">
+    <img src="{{ $img }}" alt="Portrait of {{ .title | strings.TrimSuffix "." }}" width="450" height="450" fetchpriority="high">
+  </figure>
+  {{- end }}
+</section>

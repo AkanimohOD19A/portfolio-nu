@@ -1,0 +1,7 @@
+{{- /* {{< callout type="note|tip|warning|important" title="Optional title" >}}Markdown here{{< /callout >}} */ -}}
+{{- $type := .Get "type" | default "note" -}}
+{{- $title := .Get "title" | default (title $type) -}}
+<aside class="callout callout-{{ $type }}" role="note">
+  <p class="callout-title">{{ $title }}</p>
+  <div class="callout-body">{{ .Inner | markdownify }}</div>
+</aside>

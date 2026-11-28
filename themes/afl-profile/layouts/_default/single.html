@@ -1,0 +1,58 @@
+{{ define "main" }}
+{{ $isPost := in (slice "work" "blogs") .Section }}
+{{ $tocOn := true }}{{ if isset .Params "toc" }}{{ $tocOn = .Params.toc }}{{ end }}
+{{ $hasToc := and $tocOn (gt (len .TableOfContents) 60) }}
+<article class="container post-shell">
+  <header class="post-head">
+    {{ if and .Date $isPost }}
+    <p class="mono-label meta-line">
+      <a class="text-link" href="{{ "/work/" | relURL }}">&larr; Work</a>
+      <span class="format-badge">{{ .Params.format | default "blog" }}</span>
+      <span>{{ .Date.Format "Jan 2, 2006" }}</span>
+      {{ if gt .ReadingTime 0 }}<span>{{ .ReadingTime }} min read</span>{{ end }}
+    </p>
+    {{ end }}
+    <h1 class="page-title">{{ .Title }}</h1>
+    {{ with .Description }}<p class="lead muted">{{ . }}</p>{{ end }}
+    {{ with .Params.tags }}<ul class="tags plain-list">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>{{ end }}
+    {{ with .Params.github_link }}<p><a class="btn btn-ghost" href="{{ . }}" rel="noopener">Source or demo &rarr;</a></p>{{ end }}
+  </header>
+  {{ $cover := partial "img.html" (dict "src" .Params.image "w" 1400) }}
+  {{ if $cover }}<figure class="post-cover"><img src="{{ $cover }}" alt="" decoding="async"></figure>{{ end }}
+  <div class="post-layout">
+    <div class="post-main">
+      {{ if $hasToc }}
+      <details class="toc toc-inline">
+        <summary>On this page</summary>
+        {{ .TableOfContents }}
+      </details>
+      {{ end }}
+      <div class="prose work-body{{ if eq .Params.font "sans" }} sans{{ end }}">{{ .Content }}</div>
+      {{ if $isPost }}
+      <footer class="post-foot">
+        <a class="text-link" href="{{ "/work/" | relURL }}">&larr; All work</a>
+      </footer>
+      {{ end }}
+    </div>
+    {{ if $hasToc }}
+    <aside class="toc toc-side" aria-label="On this page">
+      <p class="mono-label">On this page</p>
+      {{ .TableOfContents }}
+    </aside>
+    {{ end }}
+  </div>
+</article>
+{{ end }}
+
+{{ define "scripts" }}
+{{ if .Store.Get "hasMath" }}
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+{{ end }}
+{{ if .Store.Get "hasMermaid" }}
+<script defer src="https://cdn.jsdelivr.net/npm/mermaid@11.4.0/dist/mermaid.min.js"></script>
+{{ end }}
+{{ if or (.Store.Get "hasMath") (.Store.Get "hasMermaid") }}
+<script defer src="{{ "js/work.js" | relURL }}"></script>
+{{ end }}
+{{ end }}

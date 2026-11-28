@@ -1,0 +1,40 @@
+{{ define "main" }}
+<section class="container page-head">
+  <p class="eyebrow">{{ .Title }}</p>
+  <h1 class="page-title">{{ .Params.headline | default .Title }}</h1>
+  {{ with .Description }}<p class="lead muted">{{ . }}</p>{{ end }}
+</section>
+{{ $pages := (where site.RegularPages "Section" "in" (slice "work" "blogs")).ByDate.Reverse }}
+{{ $s := newScratch }}
+{{ range $pages }}{{ $s.Add (lower (.Params.format | default "blog")) 1 }}{{ end }}
+<section class="container page-body">
+  <div class="work-tools">
+    <div class="chips" role="group" aria-label="Filter by type" data-filter-group>
+      <button type="button" class="chip" data-filter="" aria-pressed="true">All <span class="chip-n">{{ len $pages }}</span></button>
+      {{ range $k, $v := $s.Values }}<button type="button" class="chip" data-filter="{{ $k }}" aria-pressed="false">{{ $k }} <span class="chip-n">{{ $v }}</span></button>{{ end }}
+    </div>
+    <label class="search">
+      <span class="sr-only">Search writing</span>
+      <input type="search" placeholder="Search titles, topics, tags" data-filter-search autocomplete="off">
+    </label>
+  </div>
+  <div class="work-grid" data-filter-items>
+    {{ range $pages }}
+    {{ $fmt := lower (.Params.format | default "blog") }}
+    {{ $img := partial "img.html" (dict "src" .Params.image "w" 720) }}
+    <a class="work-card" href="{{ .RelPermalink }}" data-tags="{{ $fmt }}" data-text="{{ printf "%s %s %s" .Title .Description (delimit (.Params.tags | default slice) " ") | lower }}">
+      <div class="work-media">
+        {{ if $img }}<img src="{{ $img }}" alt="" loading="lazy" decoding="async" width="360" height="200">{{ else }}<span class="work-ph" aria-hidden="true">{{ $fmt }}</span>{{ end }}
+      </div>
+      <div class="work-body-card">
+        <p class="mono-label"><span class="accent">{{ $fmt }}</span> &middot; {{ .Date.Format "Jan 2, 2006" }}{{ if gt .ReadingTime 0 }} &middot; {{ .ReadingTime }} min{{ end }}</p>
+        <h2 class="work-title">{{ .Title }}</h2>
+        {{ with .Description }}<p class="muted">{{ . }}</p>{{ end }}
+        {{ with .Params.tags }}<ul class="tags plain-list">{{ range first 3 . }}<li>{{ . }}</li>{{ end }}</ul>{{ end }}
+      </div>
+    </a>
+    {{ end }}
+  </div>
+  <p class="muted empty" hidden data-filter-empty>Nothing matches that yet.</p>
+</section>
+{{ end }}

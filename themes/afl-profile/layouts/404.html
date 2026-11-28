@@ -1,0 +1,7 @@
+{{ define "main" }}
+<section class="container page-head">
+  <p class="eyebrow">404</p>
+  <h1 class="page-title">{{ site.Params.terms.pageNotFound | default "Page not found" }}</h1>
+  <p class="lead muted">That page isn't here. Try the <a class="text-link" href="{{ "/" | relURL }}">home page</a> or the <a class="text-link" href="{{ "/blogs/" | relURL }}">blog</a>.</p>
+</section>
+{{ end }}

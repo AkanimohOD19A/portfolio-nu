@@ -1,0 +1,16 @@
+<section class="section container" id="achievements">
+  {{ partial "section-head.html" (dict "eyebrow" "Recognition" "title" (.title | default "Achievements")) }}
+  <div class="card-grid">
+    {{- range .items }}
+    {{- $img := partial "img.html" (dict "src" .image "w" 800) }}
+    <article class="card project">
+      {{- if $img }}<div class="project-media"><img src="{{ $img }}" alt="" loading="lazy" decoding="async" width="400" height="200"></div>{{ end }}
+      <div class="project-body">
+        <h3>{{ .title }}</h3>
+        <p class="muted">{{ .content }}</p>
+        {{- with .url }}<a class="text-link more" href="{{ . }}" rel="noopener">Open &rarr;</a>{{ end }}
+      </div>
+    </article>
+    {{- end }}
+  </div>
+</section>

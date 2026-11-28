@@ -1,13 +1,12 @@
 baseURL: "https://akandaniel.netlify.app"
 languageCode: "en-us"
 title: "Akanimoh | AfroLogicInsect"
-theme: hugo-profile
+theme: afl-profile
 
 outputs:
   home:
     - "HTML"
     - "RSS"
-    - "JSON"
   page:
     - "HTML"
     - "RSS"
@@ -17,6 +16,12 @@ enableRobotsTXT: true
 pagination:
   pagerSize: 3
 
+# Skip EXIF fields that some phone cameras write in a non-standard way
+# (avoids "UserComment: expected []uint8" build warnings for the gallery photos).
+imaging:
+  exif:
+    excludeFields: "UserComment|MakerNote"
+
 markup:
   goldmark:
     renderer:
@@ -24,16 +29,40 @@ markup:
 
 Menus:
   main:
-    - identifier: blogs
-      name: Blog
-      title: Blog posts
-      url: /blogs
+    - identifier: work
+      name: Work
+      title: Writing, tutorials and thoughts
+      url: /work
       weight: 1
     - identifier: gallery
       name: Gallery
-      title: Blog posts
+      title: Gallery
       url: /gallery
       weight: 2
+    - identifier: play
+      name: Play
+      title: Bouncing ball game
+      url: /play
+      weight: 3
+
+# Mount the image folders into assets/ as well, so the theme can generate
+# small WebP versions (the gallery originals are several MB each).
+module:
+  mounts:
+    - source: archetypes
+      target: archetypes
+    - source: content
+      target: content
+    - source: layouts
+      target: layouts
+    - source: static
+      target: static
+    - source: assets
+      target: assets
+    - source: static/images
+      target: assets/images
+    - source: static/gallery
+      target: assets/gallery
 
 params:
   title: "Akanimoh | AfroLogicInsect"
@@ -56,6 +85,7 @@ params:
   navbar:
     align: ms-auto
     brandName: "AfroLogicInsect"
+    monogram: "AFL"
     disableSearch: false
     stickyNavBar:
       enable: true
@@ -139,7 +169,7 @@ params:
 
       - job: "Data Analyst (Customer Behavior Focus)"
         company: "Polaris Bank LTD"
-        companyUrl: "/https://www.polarisbanklimited.com/"
+        companyUrl: "https://www.polarisbanklimited.com/"
         date: "Nov 2021 - Dec 2023"
         content: |
           - Conducted market research and behavioral analysis for customer segmentation, leading to a 20% increase in personalized marketing success.
