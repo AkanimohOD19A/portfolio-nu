@@ -135,6 +135,7 @@
     var count = dlg.querySelector('.lb-count');
     var titleEl = dlg.querySelector('.lb-title');
     var descEl = dlg.querySelector('.lb-desc');
+    var tagEl = dlg.querySelector('.lb-tag');
     var idx = 0;
     var visible = function () { return links.filter(function (a) { return !a.closest('[hidden]'); }); };
     var show = function (list, i) {
@@ -146,9 +147,12 @@
       count.textContent = (idx + 1) + ' / ' + list.length;
       var t = a.getAttribute('data-title') || '';
       var d = a.getAttribute('data-description') || '';
+      var g = a.getAttribute('data-tag') || '';
+      tagEl.textContent = g;
+      tagEl.hidden = !g;
       titleEl.textContent = t;
       descEl.textContent = d;
-      dlg.classList.toggle('no-cap', !t && !d);
+      dlg.classList.toggle('no-cap', !t && !d && !g);
     };
     links.forEach(function (a) {
       a.addEventListener('click', function (e) {
