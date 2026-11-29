@@ -119,13 +119,13 @@ params:
         - icon: fab fa-github
           url: https://github.com/AkanimohOD19A/
         - icon: fab fa-x-twitter
-          url: https://twitter.com/AfroLogicInsect
+          url: https://twitter.com/@akandee_
         - icon: fab fa-kaggle
           url: https://www.kaggle.com/afrologicinsect
         - icon: fab fa-linkedin
           url: https://www.linkedin.com/in/daniel-amah-2559a4159
         - icon: fab fa-youtube
-          url: https://www.youtube.com/@akandee
+          url: https://www.youtube.com/@productionML
 
   # About
   about:
@@ -133,7 +133,7 @@ params:
     title: "About Me"
     image: "/images/profile.jpg"
     content: |-
-      I like to think of myself as a rookie ascending towards mastery, over the years I have specialized in data analysis, machine learning, and orchestration. I thrive on crafting behavioral profiles, building intelligence, and orchestrating production-ready ML solutions to drive impactful business outcomes.
+      I like to think of myself as naturally tractable and I do my best work when I pursue mastery in any subject; Over the years I have specialized in data analysis, machine learning, and orchestration. I thrive on crafting behavioral profiles, building intelligence, systemizing tedious processes and orchestrating production-ready ML solutions to drive impactful business outcomes.
 
       I also enjoy communicating about these technical topics with a diverse audiences.
     skills:
@@ -156,6 +156,30 @@ params:
     enable: true
     # title: "Custom Name"
     items:
+      - job: "Data Analyst (ML and Engineering)"
+        company: "<A Certain #Blue Company>"
+        companyUrl: "https://www.<a-certain-blue-company>.com/"
+        date: "June 2026 - Present"
+        content: |
+          - Engineer Python and SQL workflows for exploratory analysis, automation, scheduling and analytical problem solving across high-volume payment and operational data.
+          - Develop reusable analytical datasets and data workflows supporting downstream modelling, monitoring and decision-support use cases.
+          - Work across Engineering, Finance, Compliance, Operations, Settlements/Reconciliation, Product and executive stakeholders to identify opportunities for automation and AI-enabled decision support.
+          - Build production-oriented dashboards and monitoring solutions across Power BI, Looker Studio, Superset and Grafana, translating complex data into operational signals.
+          - Investigate large-scale transaction behaviour and operational patterns; analysis of weekend transaction activity informed management's approach to uptime and operational support.
+          - Automate recurring analytical workflows, reducing manual intervention by approximately 80% and saving an estimated four hours per day.
+          - Operate across rapidly changing requirements and heterogeneous tooling, applying engineering judgment to deliver practical solutions under cost and infrastructure constraints.
+          - Build, deploy, and optimize ML solutions throughout their lifecycle, making sound architectural and technical decisions that align with business objectives.
+
+      - job: "Data Analyst (ML and Customer Analytics)"
+        company: "Keystone Bank PLC"
+        companyUrl: "https://www.keystonebankng.com/"
+        date: "Feb 2026 - May 2026"
+        content: |
+          - Designed an AI-enabled retrieval architecture combining vector search, layered AI models and anonymized transaction records to support semantic search, association discovery and contextual responses.
+          - Built knowledge-retrieval workflows spanning policies, compliance materials, SOPs, knowledge-base content and related enterprise documentation.
+          - Automated retail and campaign-conversion reporting workflows end-to-end, eliminating approximately 80% of manual intervention.
+          - Applied AI and automation to recurring analytical processes, connecting business requirements with practical data and model-driven
+
       - job: "Data Analyst (Customer Behavior Focus)"
         company: "WEMA Bank PLC"
         companyUrl: "https://www.wemabank.com/"

@@ -5,6 +5,8 @@
   {{ with .Description }}<p class="lead muted">{{ . }}</p>{{ end }}
 </section>
 {{ $pages := (where site.RegularPages "Section" "in" (slice "work" "blogs")).ByDate.Reverse }}
+{{/* Card style: "label" (default) shows a type tile; set params.work.cardStyle: "image" in hugo.yaml to show cover images instead. */}}
+{{ $style := "label" }}{{ with site.Params.work }}{{ with .cardStyle }}{{ $style = . }}{{ end }}{{ end }}
 {{ $s := newScratch }}
 {{ range $pages }}{{ $s.Add (lower (.Params.format | default "blog")) 1 }}{{ end }}
 <section class="container page-body">
@@ -21,13 +23,15 @@
   <div class="work-grid" data-filter-items>
     {{ range $pages }}
     {{ $fmt := lower (.Params.format | default "blog") }}
-    {{ $img := partial "img.html" (dict "src" .Params.image "w" 720) }}
+    {{ $img := "" }}{{ if eq $style "image" }}{{ $img = partial "img.html" (dict "src" .Params.image "w" 720) }}{{ end }}
     <a class="work-card" href="{{ .RelPermalink }}" data-tags="{{ $fmt }}" data-text="{{ printf "%s %s %s" .Title .Description (delimit (.Params.tags | default slice) " ") | lower }}">
-      <div class="work-media">
-        {{ if $img }}<img src="{{ $img }}" alt="" loading="lazy" decoding="async" width="360" height="200">{{ else }}<span class="work-ph" aria-hidden="true">{{ $fmt }}</span>{{ end }}
-      </div>
+      {{ if $img }}
+      <div class="work-media"><img src="{{ $img }}" alt="" loading="lazy" decoding="async" width="360" height="200"></div>
+      {{ else }}
+      <div class="work-media is-label" data-format="{{ $fmt }}"><span class="work-ph" aria-hidden="true">{{ $fmt }}</span></div>
+      {{ end }}
       <div class="work-body-card">
-        <p class="mono-label"><span class="accent">{{ $fmt }}</span> &middot; {{ .Date.Format "Jan 2, 2006" }}{{ if gt .ReadingTime 0 }} &middot; {{ .ReadingTime }} min{{ end }}</p>
+        <p class="mono-label">{{ if $img }}<span class="accent">{{ $fmt }}</span> &middot; {{ end }}{{ .Date.Format "Jan 2, 2006" }}{{ if gt .ReadingTime 0 }} &middot; {{ .ReadingTime }} min{{ end }}</p>
         <h2 class="work-title">{{ .Title }}</h2>
         {{ with .Description }}<p class="muted">{{ . }}</p>{{ end }}
         {{ with .Params.tags }}<ul class="tags plain-list">{{ range first 3 . }}<li>{{ . }}</li>{{ end }}</ul>{{ end }}
