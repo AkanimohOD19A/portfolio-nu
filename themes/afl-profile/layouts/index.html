@@ -1,0 +1,12 @@
+{{ define "main" }}
+{{ $p := site.Params }}
+{{ with $p.hero }}{{ if .enable }}{{ partial "sections/hero.html" . }}{{ end }}{{ end }}
+{{ with $p.about }}{{ if .enable }}{{ partial "sections/about.html" . }}{{ end }}{{ end }}
+{{ with $p.experience }}{{ if .enable }}{{ partial "sections/experience.html" . }}{{ end }}{{ end }}
+{{ with $p.education }}{{ if .enable }}{{ partial "sections/education.html" . }}{{ end }}{{ end }}
+{{ with $p.projects }}{{ if .enable }}{{ partial "sections/projects.html" . }}{{ end }}{{ end }}
+{{ with $p.achievements }}{{ if .enable }}{{ partial "sections/achievements.html" . }}{{ end }}{{ end }}
+{{ partial "sections/recent-posts.html" . }}
+{{ partial "sections/play-teaser.html" . }}
+{{ with $p.contact }}{{ if .enable }}{{ partial "sections/contact.html" . }}{{ end }}{{ end }}
+{{ end }}

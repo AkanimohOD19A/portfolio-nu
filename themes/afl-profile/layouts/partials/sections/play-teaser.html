@@ -1,0 +1,12 @@
+{{- with site.GetPage "/play" }}
+<section class="section container" id="play">
+  <div class="card play-teaser">
+    <div>
+      <p class="eyebrow">Take a break</p>
+      <h2 class="section-title">Keep the ball up.</h2>
+      <p class="muted">A small bouncing ball game. Move the paddle, don't let it drop, and see how long you last.</p>
+    </div>
+    <a class="btn btn-primary" href="{{ .RelPermalink }}">Play</a>
+  </div>
+</section>
+{{- end }}

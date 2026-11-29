@@ -1,0 +1,18 @@
+{{ define "main" }}
+<section class="container page-head">
+  <p class="eyebrow">Play</p>
+  <h1 class="page-title">{{ .Params.headline | default "Keep the ball up." }}</h1>
+  <p class="lead muted">{{ .Description }} Each bounce scores a point. The ball speeds up and the paddle shrinks as you go.</p>
+</section>
+<section class="container page-body game-wrap">
+  <div class="game-bar">
+    <p>Score <output id="score">0</output></p>
+    <p>Best <output id="best">0</output></p>
+    <button id="game-restart" class="btn btn-ghost" type="button">New game</button>
+  </div>
+  <canvas id="game" width="720" height="480" tabindex="0" role="application"
+    aria-label="Bouncing ball game. Move the mouse or your finger, or press the left and right arrow keys, to move the paddle. Press space or tap to start."></canvas>
+  <p class="muted game-help">Mouse or touch: drag to move. Keyboard: left and right arrows, space to start or pause. Your best score is saved in this browser only.</p>
+</section>
+{{ end }}
+{{ define "scripts" }}<script src="{{ "js/game.js" | relURL }}" defer></script>{{ end }}

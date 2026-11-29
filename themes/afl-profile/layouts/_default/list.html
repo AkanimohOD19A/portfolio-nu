@@ -1,0 +1,39 @@
+{{ define "main" }}
+<section class="container page-head">
+  <p class="eyebrow">{{ .Title }}</p>
+  <h1 class="page-title">{{ .Params.headline | default .Title }}</h1>
+  {{ with .Description }}<p class="lead muted">{{ . }}</p>{{ end }}
+</section>
+{{ $pages := .Pages.ByDate.Reverse }}
+{{ $s := newScratch }}
+{{ range $pages }}{{ range .Params.tags }}{{ $s.Add (lower .) 1 }}{{ end }}{{ end }}
+{{ $list := slice }}
+{{ range $k, $v := $s.Values }}{{ $list = $list | append (dict "tag" $k "n" $v) }}{{ end }}
+{{ $top := first 6 (sort $list "n" "desc") }}
+<section class="container page-body">
+  {{ if $top }}
+  <div class="chips" role="group" aria-label="Filter posts by topic" data-filter-group>
+    <button type="button" class="chip" data-filter="" aria-pressed="true">All</button>
+    {{ range $top }}<button type="button" class="chip" data-filter="{{ .tag }}" aria-pressed="false">{{ .tag }}</button>{{ end }}
+  </div>
+  {{ end }}
+  <div class="rows" data-filter-items>
+    {{ range $i, $p := $pages }}
+    {{ $img := partial "img.html" (dict "src" $p.Params.image "w" 480) }}
+    <a class="row-link post-row" href="{{ $p.RelPermalink }}" data-tags="{{ delimit (apply ($p.Params.tags | default slice) "lower" ".") "|" }}">
+      <div class="row-meta">
+        <span class="mono-label accent">{{ index ($p.Params.tags | default (slice "post")) 0 }}</span>
+        <span class="mono-label">{{ $p.Date.Format "Jan 2, 2006" }}</span>
+        <span class="mono-label">{{ $p.ReadingTime }} min read</span>
+      </div>
+      <div class="row-main">
+        <span class="row-title">{{ $p.Title }}</span>
+        <span class="muted">{{ $p.Description }}</span>
+      </div>
+      {{ if $img }}<img class="row-thumb" src="{{ $img }}" alt="" loading="lazy" decoding="async" width="160" height="100">{{ end }}
+    </a>
+    {{ end }}
+  </div>
+  <p class="muted empty" hidden data-filter-empty>No posts under that topic yet.</p>
+</section>
+{{ end }}

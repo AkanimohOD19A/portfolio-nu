@@ -1,0 +1,20 @@
+{{- $posts := first 3 (where site.RegularPages "Section" "in" (slice "work" "blogs")).ByDate.Reverse -}}
+{{- if $posts }}
+<section class="section container" id="writing">
+  <div class="section-head split">
+    <div>
+      <p class="eyebrow">Writing</p>
+      <h2 class="section-title">Latest writing</h2>
+    </div>
+    {{- with site.GetPage "/work" }}<a class="text-link" href="{{ .RelPermalink }}">All work &rarr;</a>{{ end }}
+  </div>
+  <div class="rows">
+    {{- range $posts }}
+    <a class="row-link" href="{{ .RelPermalink }}">
+      <div class="row-meta"><span class="mono-label accent">{{ .Params.format | default "blog" }}</span><span class="mono-label">{{ .Date.Format "Jan 2, 2006" }}</span></div>
+      <div class="row-main"><span class="row-title">{{ .Title }}</span><span class="muted">{{ .Description }}</span></div>
+    </a>
+    {{- end }}
+  </div>
+</section>
+{{- end }}

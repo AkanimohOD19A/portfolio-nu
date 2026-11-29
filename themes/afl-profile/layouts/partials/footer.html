@@ -1,0 +1,35 @@
+{{- $f := site.Params.footer -}}
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-col">
+      <p class="eyebrow">{{ site.Params.navbar.brandName | default site.Title }}</p>
+      <p class="muted">&copy; {{ now.Year }} &middot; {{ site.Params.terms.copyright | default "All rights reserved" }}</p>
+      {{- with $f.socialNetworks }}
+      <ul class="plain-list inline-list">
+        {{- range $k, $v := . }}
+        <li><a class="text-link" href="{{ $v }}" rel="noopener">{{ index (dict "github" "GitHub" "linkedin" "LinkedIn" "twitter" "X" "youtube" "YouTube" "kaggle" "Kaggle") $k | default (title $k) }}</a></li>
+        {{- end }}
+      </ul>
+      {{- end }}
+    </div>
+    {{- if and $f.recentPosts $f.recentPosts.enable }}
+    <div class="footer-col">
+      <p class="eyebrow">{{ $f.recentPosts.title | default "Recent Posts" }}</p>
+      <ul class="plain-list">
+        {{- range first ($f.recentPosts.count | default 3) (where site.RegularPages "Section" "in" (slice "work" "blogs")).ByDate.Reverse }}
+        <li><a class="text-link" href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+        {{- end }}
+      </ul>
+    </div>
+    {{- end }}
+    <div class="footer-col">
+      <p class="eyebrow">Explore</p>
+      <ul class="plain-list">
+        {{- range site.Menus.main }}
+        <li><a class="text-link" href="{{ .URL | relURL }}">{{ .Name }}</a></li>
+        {{- end }}
+        <li><a class="text-link" href="{{ "index.xml" | relURL }}">RSS</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>

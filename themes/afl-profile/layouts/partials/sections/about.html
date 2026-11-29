@@ -1,0 +1,23 @@
+<section class="section container" id="about">
+  {{ partial "section-head.html" (dict "eyebrow" "About" "title" (.title | default "About Me")) }}
+  <div class="about-grid">
+    {{- $img := partial "img.html" (dict "src" .image "w" 700) }}
+    {{- if $img }}
+    <figure class="about-media"><img src="{{ $img }}" alt="" loading="lazy" width="350" height="350"></figure>
+    {{- end }}
+    <div class="prose about-copy">{{ .content | markdownify }}</div>
+  </div>
+  {{- with .skills }}{{ if .enable }}
+  <h3 class="sub-title">{{ .title | markdownify }}</h3>
+  <ul class="skill-grid plain-list">
+    {{- range .items }}
+    {{- $label := replaceRE `^\*\*(.+?)\*\*:\s*(.*)$` "$1" . }}
+    {{- $value := replaceRE `^\*\*(.+?)\*\*:\s*(.*)$` "$2" . }}
+    <li class="card skill">
+      <span class="mono-label">{{ $label | markdownify }}</span>
+      <span>{{ $value }}</span>
+    </li>
+    {{- end }}
+  </ul>
+  {{- end }}{{ end }}
+</section>

@@ -1,0 +1,3 @@
+name = "AFL Profile"
+description = "Personal portfolio theme: home sections, blog, gallery and a small browser game. Reads the same params keys as hugo-profile."
+min_version = "0.143.0"
