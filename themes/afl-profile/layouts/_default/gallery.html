@@ -20,10 +20,13 @@
     {{ range $i, $g := $imgs }}
     {{ $thumb := partial "img.html" (dict "src" $g.src "w" 700) }}
     {{ $full := partial "img.html" (dict "src" $g.src "w" 2000) }}
+    {{ $title := $g.title | default "" }}
+    {{ $desc := $g.description | default "" }}
     <li data-tags="{{ lower ($g.category | default "") }}">
-      <a href="{{ $full }}" data-lightbox>
-        <img class="frame-main" src="{{ $thumb }}" alt="{{ $g.alt | default (printf "Gallery photo %d" (add $i 1)) }}" loading="lazy" decoding="async">
+      <a href="{{ $full }}" data-lightbox data-title="{{ $title }}" data-description="{{ $desc }}">
+        <img class="frame-main" src="{{ $thumb }}" alt="{{ $g.alt | default $title | default (printf "Gallery photo %d" (add $i 1)) }}" loading="lazy" decoding="async">
         <img class="frame-blur" src="{{ $thumb }}" alt="" aria-hidden="true" loading="lazy" decoding="async">
+        {{ if or $title $desc }}<span class="frame-cap">{{ with $title }}<strong class="cap-title">{{ . }}</strong>{{ end }}{{ with $desc }}<span class="cap-desc">{{ . }}</span>{{ end }}</span>{{ end }}
       </a>
     </li>
     {{ end }}
@@ -32,7 +35,13 @@
 <dialog class="lightbox" id="lightbox" aria-label="Image viewer">
   <button class="lb-btn lb-close" type="button" aria-label="Close">&times;</button>
   <button class="lb-btn lb-prev" type="button" aria-label="Previous photo">&lsaquo;</button>
-  <img class="lb-img" alt="">
+  <div class="lb-stage">
+    <img class="lb-img" alt="">
+    <div class="lb-side">
+      <h2 class="lb-title"></h2>
+      <p class="lb-desc"></p>
+    </div>
+  </div>
   <button class="lb-btn lb-next" type="button" aria-label="Next photo">&rsaquo;</button>
   <p class="lb-count mono-label" aria-live="polite"></p>
 </dialog>

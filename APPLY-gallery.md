@@ -29,3 +29,16 @@ silence them add this to hugo.yaml (top level, e.g. just above `markup:`):
 Some of your photos are stored sideways with an EXIF "rotate" flag. Browsers honor it on the original
 file, but Hugo's resized copies ignored it, so those thumbnails came out sideways. The thumbnail step
 now auto-orients first. This also applies to every other resized image on the site.
+
+## Captions (title + description)
+Add `title` and `description` under any photo in content/gallery.md:
+
+     - src: "/gallery/100_2172.JPG"
+       title: "Evening rehearsal"
+       description: "Short line shown on the tile. In the viewer it appears in full, at the side."
+
+- Tiles get a dark gradient across the bottom with the title and up to two lines of description.
+- Clicking a photo opens the viewer with the title and full description beside the photo
+  (below it on phones). Photos without a caption show no gradient and open centred.
+- gallery-captions-template.yaml lists every photo with empty title/description lines to fill in.
+- Plain text only. "\n\n" inside a description makes a new paragraph in the viewer.
