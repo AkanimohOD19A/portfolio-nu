@@ -23,7 +23,7 @@
     {{ $title := $g.title | default "" }}
     {{ $desc := $g.description | default "" }}
     <li data-tags="{{ lower ($g.category | default "") }}">
-      <a href="{{ $full }}" data-lightbox data-title="{{ $title }}" data-description="{{ $desc }}">
+      <a href="{{ $full }}" data-lightbox data-title="{{ $title }}" data-description="{{ $desc }}" data-tag="{{ $g.category | default "" }}">
         <img class="frame-main" src="{{ $thumb }}" alt="{{ $g.alt | default $title | default (printf "Gallery photo %d" (add $i 1)) }}" loading="lazy" decoding="async">
         <img class="frame-blur" src="{{ $thumb }}" alt="" aria-hidden="true" loading="lazy" decoding="async">
         {{ if or $title $desc }}<span class="frame-cap">{{ with $title }}<strong class="cap-title">{{ . }}</strong>{{ end }}{{ with $desc }}<span class="cap-desc">{{ . }}</span>{{ end }}</span>{{ end }}
@@ -38,6 +38,7 @@
   <div class="lb-stage">
     <img class="lb-img" alt="">
     <div class="lb-side">
+      <p class="lb-tag mono-label"></p>
       <h2 class="lb-title"></h2>
       <p class="lb-desc"></p>
     </div>
