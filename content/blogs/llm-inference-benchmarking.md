@@ -71,6 +71,7 @@ Then we add users gradually and watch three stages:
 Everyone is served quickly. Goodput climbs as users are added.
 
 </div>
+
 <div class="phase-card" style="--accent: #4dabf7;">
 
 ### 2. The knee
@@ -78,6 +79,7 @@ Everyone is served quickly. Goodput climbs as users are added.
 The machine is full. One more user starts to make everyone wait.
 
 </div>
+
 <div class="phase-card" style="--accent: #ffa94d;">
 
 ### 3. Collapse
@@ -181,6 +183,7 @@ One caution: the engine and the hardware changed together, so this run cannot sa
 * A free GPU served about 60 to 70 times more good requests per second than the CPU, though engine and hardware changed together.
 
 </div>
+
 <div class="phase-card" style="--accent: #ffa94d;">
 
 ### What we will not claim
