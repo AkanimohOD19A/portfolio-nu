@@ -1,0 +1,68 @@
+{{ $cols := .Get "cols" | default 3 }}
+
+<div class="phase-grid" style="--cols: {{ $cols }};">
+  {{ .Inner }}
+</div>
+
+<style>
+  .phase-grid {
+    display: grid;
+    grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr));
+    gap: 16px;
+    margin: 24px 0;
+  }
+
+  .phase-card {
+    background: #182020;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    padding: 20px 22px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .phase-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 12px;
+    right: 12px;
+    height: 3px;
+    border-radius: 0 0 4px 4px;
+    background: var(--accent, #38d9a9);
+  }
+
+  .phase-card h3 {
+    margin: 0 0 12px;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #f3f6f6;
+  }
+
+  .phase-card p {
+    margin: 0;
+    line-height: 1.55;
+    color: #d6dede;
+  }
+
+  .phase-card ul {
+    margin: 0;
+    padding-left: 18px;
+    color: #d6dede;
+  }
+
+  .phase-card li {
+    margin-bottom: 10px;
+    line-height: 1.55;
+  }
+
+  .phase-card li:last-child {
+    margin-bottom: 0;
+  }
+
+  @media (max-width: 768px) {
+    .phase-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
