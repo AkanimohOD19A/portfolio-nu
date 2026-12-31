@@ -5,7 +5,7 @@ draft: false
 format: "blog"        # blog | tutorial | thought
 description: "This project measures how fast and how cheaply a small AI model can serve many users, across different software engines, hardware and levels of model shrinking (quantization), and it shows that the usual speed test misreports what people actually feel."
 tags: ["AI ENGINEERING", "LLMInference", "LLMOps", "ModelServing", "vLLM", "llamacpp","MLOps", "Python"]
-image: ""             # optional cover, e.g. "/images/cover.jpg"
+image: ""             # optional cover, e.g. "/images/llm-obvs/cover.jpg"
 toc: true
 ---
 
@@ -73,7 +73,7 @@ Tells someone when quality or cost drifts.
 </div>
 {{< /cards >}}
 
-![How the pieces connect](/images/diagram-architecture.png "The app, the Collector, ClickHouse, Grafana and Phoenix.")
+![How the pieces connect](/images/llm-obvs/diagram-architecture.png "The app, the Collector, ClickHouse, Grafana and Phoenix.")
 
 
 This is such an exciting project for me, and it stays within the scope of a **successful** and **lean** proof of concept. It runs on a free cloud machine with a fake model and made-up traffic, so it costs nothing in model fees. Let's go into the details.
@@ -93,7 +93,7 @@ This is such an exciting project for me, and it stays within the scope of a **su
 So, when someone asks the app a question, it takes notes on each step. One timed step with some labels is a **span**. 
 All the spans from one request, linked together by a shared ID, make a **trace**. Think of a trace as the receipt for one request.
 
-![One request as a tree of spans](/images/diagram-trace-tree.png "Each span points to its parent, which is how the tree is rebuilt.")
+![One request as a tree of spans](/images/llm-obvs/diagram-trace-tree.png "Each span points to its parent, which is how the tree is rebuilt.")
 
 1. `eval.task`, the exam wrapper
 2. `rag.request`, the app handling the question
@@ -107,7 +107,7 @@ OpenTelemetry has agreed names for the labels on a model call, called the **GenA
 They are still marked as in development, so names may change. 
 Here is one real row, straight from the database:
 
-![One raw row from ClickHouse](/images/terminal-footprint-and-clickhouse-rows.png "The model name, token counts and our own labels, all on one span.")
+![One raw row from ClickHouse](/images/llm-obvs/terminal-footprint-and-clickhouse-rows.png "The model name, token counts and our own labels, all on one span.")
 
 On the `chat fake-small` span you can read the operation (`chat`), the provider, the model, the input and output tokens, 
 and the finish reason. 
@@ -125,11 +125,11 @@ For that there is a small exam: 19 questions with known answers, run through the
 A good run scores **16 out of 19, an average of 0.842**. 
 Each result is stored with the ID of the trace that produced it. That link is the whole trick of this project.
 
-![Eval score across seven days](/images/eval-panel-7d.png "One point per run. The two dips are the times I broke the prompt on purpose.")
+![Eval score across seven days](/images/llm-obvs/eval-panel-7d.png "One point per run. The two dips are the times I broke the prompt on purpose.")
 
 ## The board, panel by panel
 
-![The healthy board](/images/board-healthy.png "All six panels, healthy.")
+![The healthy board](/images/llm-obvs/board-healthy.png "All six panels, healthy.")
 
 | Panel | What it answers |
 | :--- | :--- |
@@ -142,13 +142,13 @@ Each result is stored with the ID of the trace that produced it. That link is th
 
 Every panel is plain SQL over one ClickHouse table. That is the part I would defend: traces and exam scores sit in the same store, so the board can join them.
 
-![The SQL behind a panel](/images/panel-sql.png "A panel is just a query.")
+![The SQL behind a panel](/images/llm-obvs/panel-sql.png "A panel is just a query.")
 
 ## Break it on purpose
 
 A monitoring setup you have never seen fail is a setup you do not yet trust. So I changed the prompt to a deliberately vague one, called `v2_bad`, and watched.
 
-![The demo, step by step](/images/diagram-break-it-sequence.png "Break the prompt, watch the score, get the alert, find the step.")
+![The demo, step by step](/images/llm-obvs/diagram-break-it-sequence.png "Break the prompt, watch the score, get the alert, find the step.")
 
 {{< cards >}}
 <div class="phase-card" style="--accent: #38d9a9;">
@@ -178,11 +178,11 @@ The table points to the failing traces. Restore the prompt. The alert resolves.
 
 The exam, before, during and after:
 
-![16 of 19, then 0 of 19, then 16 of 19](/images/eval-cli-good-vs-bad.png "Same questions. Only the prompt changed.")
+![16 of 19, then 0 of 19, then 16 of 19](/images/llm-obvs/eval-cli-good-vs-bad.png "Same questions. Only the prompt changed.")
 
 And the board after the change:
 
-![The board after the bad prompt](/images/board-broken.png "The eval line drops to zero. The bottom table fills with the same vague answer.")
+![The board after the bad prompt](/images/llm-obvs/board-broken.png "The eval line drops to zero. The bottom table fills with the same vague answer.")
 
 Speed and error rate barely moved. The eval line fell to zero, and every failing row in the bottom table shows the same reply: "I think it depends. Please check the docs."
 
@@ -190,27 +190,27 @@ Speed and error rate barely moved. The eval line fell to zero, and every failing
 
 Within a minute or two of the break, the alert rule tripped:
 
-![The alert rule in Firing state](/images/alert-firing-eval.png "Eval score dropped: firing.")
+![The alert rule in Firing state](/images/llm-obvs/alert-firing-eval.png "Eval score dropped: firing.")
 
 The rule itself is short enough to read at a glance: take the latest exam run, average the scores, and fire when it is below 0.6.
 
-![The rule's query and threshold](/images/alert-rule-detail.png "One query, one threshold.")
+![The rule's query and threshold](/images/llm-obvs/alert-rule-detail.png "One query, one threshold.")
 
 A small container I wrote stands in for Slack or a pager. It received the message:
 
-![The alert sink log](/images/alert-sink-log.png "FIRING and RESOLVED lines for both alerts.")
+![The alert sink log](/images/llm-obvs/alert-sink-log.png "FIRING and RESOLVED lines for both alerts.")
 
 ## Which step broke?
 
 A score tells you that something broke. It does not tell you where. Each failing row on the board carries a trace ID. I copied one into Phoenix:
 
-![A failing row and its trace ID](/images/evidence-table-trace-id.png "The highlighted ID is the one I looked up.")
+![A failing row and its trace ID](/images/llm-obvs/evidence-table-trace-id.png "The highlighted ID is the one I looked up.")
 
-![The same trace in Phoenix](/images/phoenix-trace-lookup.png "Filtering by trace_id shows the five spans of that exact request.")
+![The same trace in Phoenix](/images/llm-obvs/phoenix-trace-lookup.png "Filtering by trace_id shows the five spans of that exact request.")
 
 From a failing exam question I landed on the exact request, with its lookup, ranking and model steps. Opening the model span shows the labels, including `app.prompt_version`:
 
-![The model span's attributes](/images/phoenix-span-attrs.png "The model, tokens, prompt version and tenant, all on one span.")
+![The model span's attributes](/images/llm-obvs/phoenix-span-attrs.png "The model, tokens, prompt version and tenant, all on one span.")
 
 That is the on-call story in one line: **the board says something broke, the trace says where.**
 
@@ -218,7 +218,7 @@ That is the on-call story in one line: **the board says something broke, the tra
 
 The fake model sometimes times out on purpose. In Phoenix a failed call looks like this:
 
-![A trace with a timeout](/images/phoenix-error-trace.png "The model span is marked as an error, and the failure carries up to its parent.")
+![A trace with a timeout](/images/llm-obvs/phoenix-error-trace.png "The model span is marked as an error, and the failure carries up to its parent.")
 
 The `error.type` label (`TimeoutError`) is what makes an error-rate panel possible without reading error messages.
 
@@ -226,21 +226,21 @@ The `error.type` label (`TimeoutError`) is what makes an error-rate panel possib
 
 I restored the good prompt and re-ran the exam. The score came back, and a minute or so later the alert resolved.
 
-![The board after recovery](/images/board-recovered-24h.png "The eval line is back up.")
+![The board after recovery](/images/llm-obvs/board-recovered-24h.png "The eval line is back up.")
 
-![The alert back to Normal](/images/alert-resolved-eval.png "Eval score dropped: normal again.")
+![The alert back to Normal](/images/llm-obvs/alert-resolved-eval.png "Eval score dropped: normal again.")
 
 The rule's history keeps the whole cycle, so there is a record of when it broke and when it recovered:
 
-![Alert state history](/images/alert-history-eval.png "Normal, alerting, normal, alerting.")
+![Alert state history](/images/llm-obvs/alert-history-eval.png "Normal, alerting, normal, alerting.")
 
 ## A second alert, and a false alarm
 
 I also added a cost alert: fire when spending in the last 15 minutes is more than twice the 24-hour baseline.
 
-![The cost alert firing](/images/alert-firing-cost.png "Cost drifted above baseline.")
+![The cost alert firing](/images/llm-obvs/alert-firing-cost.png "Cost drifted above baseline.")
 
-![Cost alert history](/images/alert-history-cost.png "It fired and recovered several times.")
+![Cost alert history](/images/llm-obvs/alert-history-cost.png "It fired and recovered several times.")
 
 It works, and it taught me a flaw. My free cloud machine (_Codespace_) sleeps when idle. 
 When it wakes, the traffic generator sends a burst against a thin baseline, and the alert fires with no real incident. 
@@ -261,7 +261,7 @@ The same traces went to two places. They answer different questions.
 | Answer text | A short opt-in preview column | Not shown, since I log no message content by default |
 | Find why the score dropped | The evidence table gives the trace ID | One filter on that ID |
 
-![Phoenix's trace list](/images/phoenix-trace-list.png "Volume, latency and errors across all traces.")
+![Phoenix's trace list](/images/llm-obvs/phoenix-trace-list.png "Volume, latency and errors across all traces.")
 
 They are complements, not rivals. 
 On an actual call I would want both, and the _trace ID_ is the link between them. 
@@ -269,7 +269,7 @@ I only tested Phoenix for the trace view. _I did not run Langfuse_.
 
 ## What it costs to run
 
-![Containers and their memory](/images/terminal-footprint-and-clickhouse-rows.png "docker stats on the demo machine.")
+![Containers and their memory](/images/llm-obvs/terminal-footprint-and-clickhouse-rows.png "docker stats on the demo machine.")
 
 Idle memory in my run:
 
