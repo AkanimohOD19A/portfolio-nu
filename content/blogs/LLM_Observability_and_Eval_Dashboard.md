@@ -1,11 +1,11 @@
 ---
-title: "Is Your AI Fast Enough? Why the Usual Speed Test Lies"
+title: "Is Your AI Getting Worse? Why a Green Dashboard Can Lie"
 date: 2026-12-31
 draft: false
 format: "blog"        # blog | tutorial | thought
-description: "This project measures how fast and how cheaply a small AI model can serve many users, across different software engines, hardware and levels of model shrinking (quantization), and it shows that the usual speed test misreports what people actually feel."
-tags: ["AI ENGINEERING", "LLMInference", "LLMOps", "ModelServing", "vLLM", "llamacpp","MLOps", "Python"]
-image: ""             # optional cover, e.g. "/images/llm-obvs/cover.jpg"
+description: "A small, repeatable project that records every AI request, tests answer quality on a schedule, stores both in one place, and alerts when quality or cost drifts. It shows how a dashboard can stay green while the answers get worse, and how to trace the cause to one step."
+tags: ["AI ENGINEERING", "LLMObservability", "LLMOps", "OpenTelemetry", "Grafana", "ClickHouse", "MLOps", "Python"]
+image: ""             # optional cover, e.g. "/images/concept-green-board-red-quality.png"
 toc: true
 ---
 
@@ -13,10 +13,10 @@ AI ENGINEERING, IN PLAIN WORDS
 
 One fake AI app, one free cloud machine, one dashboard I would want on my first night on call
 
-> We build a small setup that watches for both Latency and Error. 
-> Break it! on purpose, and trace the damage to one step.
+> Most AI dashboards tell you how fast the answers arrive and how often they fail. They say nothing about whether the answers are any good.
+> Here we build a small setup that watches both, break it on purpose, and trace the damage to one step.
 
-[//]: # (# Is your AI fast enough? Why the usual speed test lies)
+## Why this matters
 
 Imagine you run a small restaurant kitchen, and a new cook (the LLM) makes the food. Customers can't see inside the kitchen. 
 How do you know all is well? We watch for two things:
@@ -90,10 +90,13 @@ This is such an exciting project for me, and it stays within the scope of a **su
 | Phoenix | A magnifying glass | Lets you open one single request and look inside                                                |
 | The eval harness | The exam | 19 fixed questions with known answers                                                           |
 
-So, when someone asks the app a question, it takes notes on each step. One timed step with some labels is a **span**. 
-All the spans from one request, linked together by a shared ID, make a **trace**. Think of a trace as the receipt for one request.
+## How one AI request is recorded
+
+So, when someone asks the app a question, it takes notes on each step. One timed step with some labels is a **span**. All the spans from one request, linked together by a shared ID, make a **trace**. Think of a trace as the receipt for one request.
 
 ![One request as a tree of spans](/images/llm-obvs/diagram-trace-tree.png "Each span points to its parent, which is how the tree is rebuilt.")
+
+When the exam asks the app a question, five spans are recorded:
 
 1. `eval.task`, the exam wrapper
 2. `rag.request`, the app handling the question
@@ -336,7 +339,7 @@ bash scripts/break_it.sh        # switch to the vague prompt and run the exam
 python -m evals.runner          # restore the good prompt: the alert resolves
 ```
 
-The README in the repository has the full sequence, including seeding the board so it is not empty on first load. Keep the forwarded ports private. The passwords in the demo are throwaway ones.
+The [README](https://github.com/AkanimohOD19A/llmobvs#) in the repository has the full sequence, including seeding the board so it is not empty on first load. Keep the forwarded ports private. The passwords in the demo are throwaway ones.
 
 ## Limits, and what comes next
 
